@@ -24,7 +24,32 @@ int main(void) {
     scanf("%d", &opcao);
 
     if (opcao == 1) {
+ printf("Quer fazer o check-in? (s/n): ");
+        scanf(" %c", &resp);
 
+        if (resp == 'n') {
+            printf("Tudo bem! Se precisar, ligue 188 (CVV).");
+            return 0;
+        }
+
+        printf("De 1 a 5, como esta seu humor: ");
+        scanf("%d", &humor);
+
+        printf("Quantas horas voce dormiu: ");
+        scanf("%f", &sono);
+
+        printf("De 0 a 10, qual sua ansiedade: ");
+        scanf("%d", &ansiedade);
+
+        printf("De 0 a 10, qual seu estresse: ");
+        scanf("%d", &estresse);
+
+        printf("Conversou com alguem hoje? (s/n): ");
+        scanf(" %c", &conversou);
+
+        printf("Fez alguma pausa hoje? (s/n): ");
+        scanf(" %c", &pausa);
+        
         printf("\nResultado do check-in de %s:\n", nome);
 
         printf("\n");
