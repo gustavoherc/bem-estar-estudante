@@ -4,7 +4,8 @@ Equipe: Gustavo, Lucas, Geovani, Pedro e Kaua*/
 
 #include <stdio.h>
 
-int main(void) {
+int main(void)
+{
     char nome[20] = "";
     char resp, conversou, pausa;
     int opcao, humor, ansiedade, estresse;
@@ -53,12 +54,22 @@ int main(void) {
         printf("\nResultado do check-in de %s:\n", nome);
 
         printf("\n");
+    }
+    else if (opcao == 2)
+    {
 
-    } else if (opcao == 2) {
-
-    } else if (opcao == 3) {
-
-    } else {
+        printf("Durma pelo menos 7 horas\n");
+        printf("Beba agua\n");
+        printf("Faca pausas nos estudos\n");
+        printf("Converse com amigos\n");
+    }
+    else if (opcao == 3)  {
+          printf("CVV: 188\n");
+        printf("SAMU: 192\n");
+        printf("Apoio psicologico da faculdade\n");
+    }
+    else
+    {
         printf("Opcao invalida");
     }
 
