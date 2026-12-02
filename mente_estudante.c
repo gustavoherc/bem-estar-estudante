@@ -27,6 +27,27 @@ int main(void) {
 
         printf("\nResultado do check-in de %s:\n", nome);
 
+         if (humor <= 2) {
+            printf("Humor: baixo\n");
+            pontos = (pontos + 1);
+        } else {
+            printf("Humor: bom\n");
+        }
+
+        if (sono < 7) {
+            printf("Sono: pouco, tente dormir 7 horas\n");
+            pontos = (pontos + 1);
+        } else {
+            printf("Sono: bom\n");
+        }
+
+        if (ansiedade >= 7) {
+            printf("Ansiedade: alta\n");
+            pontos = (pontos + 1);
+        } else {
+            printf("Ansiedade: controlada\n");
+        }
+
         printf("\n");
 
     } else if (opcao == 2) {
