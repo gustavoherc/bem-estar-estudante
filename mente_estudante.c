@@ -76,6 +76,29 @@ int main(void)
 
         printf("\n");
 
+                if (estresse >= 7) {
+            printf("Estresse: alto\n");
+            pontos = (pontos + 1);
+        } else {
+            printf("Estresse: controlado\n");
+        }
+
+        if (conversou == 'n') {
+            pontos = (pontos + 1);
+        }
+
+        if (pausa == 'n') {
+            pontos = (pontos + 1);
+        }
+
+        if (pontos <= 1) {
+            printf("Voce esta bem!\n");
+        } else if (pontos <= 3) {
+            printf("Atencao, veja as dicas de autocuidado.\n");
+        } else {
+            printf("Procure apoio. Ligue 188 (CVV).\n");
+        }
+
     } else if (opcao == 2) {
 
         printf("Durma pelo menos 7 horas\n");
