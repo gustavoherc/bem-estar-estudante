@@ -12,6 +12,7 @@ Telas: Inicio -> Check-in (6 perguntas) -> Resultado
 
 #include "raylib.h"
 #include <string>
+#include <cmath>
 #include "mente.h"
 
 using namespace std;
@@ -558,8 +559,11 @@ void telaApoio()
 
 int main()
 {
-    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT);   // bordas suaves
+    // bordas suaves + janela redimensionavel (necessario para maximizar)
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT | FLAG_WINDOW_RESIZABLE);
     InitWindow(LARGURA, ALTURA, "MenteEstudante");
+    SetWindowMinSize(LARGURA / 2, ALTURA / 2);
+    MaximizeWindow();                                       // sempre abre maximizado
     SetTargetFPS(60);
     SetExitKey(KEY_NULL);                                   // ESC nao fecha o app
 
@@ -579,8 +583,30 @@ int main()
         if (animacao > 1) animacao = 1;
         maozinha = false;
 
+        // O layout e desenhado em 1000x650 e ampliado para caber na janela
+        // (qualquer tamanho de tela), centralizado e sem distorcer.
+        float largTela = (float)GetScreenWidth();
+        float altTela  = (float)GetScreenHeight();
+        float escala = fminf(largTela / LARGURA, altTela / ALTURA);
+        float sobraX = (largTela - LARGURA * escala) / 2;
+        float sobraY = (altTela  - ALTURA  * escala) / 2;
+
+        // O mouse e convertido para as coordenadas do layout
+        SetMouseOffset((int)-sobraX, (int)-sobraY);
+        SetMouseScale(1 / escala, 1 / escala);
+
+        Camera2D camera = { 0 };
+        camera.offset = { sobraX, sobraY };
+        camera.zoom   = escala;
+
         BeginDrawing();
         ClearBackground(FUNDO);
+
+        // Barra branca do topo ocupa a largura toda da janela
+        DrawRectangle(0, (int)sobraY, (int)largTela, (int)(70 * escala), WHITE);
+        DrawRectangle(0, (int)(sobraY + 70 * escala), (int)largTela, (int)fmaxf(1, escala), CINZA_CLARO);
+
+        BeginMode2D(camera);
 
         if (tela == INICIO)         telaInicio();
         else if (tela == CHECKIN)   telaCheckin();
@@ -593,6 +619,7 @@ int main()
 
         desenharTopo();
         desenharRodape();
+        EndMode2D();
         EndDrawing();
 
         // Troca o cursor so quando muda (mao em cima de botao)
